@@ -88,7 +88,7 @@ class Markdown
 
     private function isRichHtml(string $value): bool
     {
-        return (bool) preg_match('/<(p|ul|ol|h[1-3]|blockquote|pre)\b/i', $value);
+        return (bool) preg_match('/<(p|ul|ol|h[1-3]|blockquote|pre|img)\b/i', $value);
     }
 
     /**
@@ -117,7 +117,14 @@ class Markdown
 
     private function sanitizeHtml(string $html): string
     {
-        $html = strip_tags($html, '<p><br><strong><b><em><i><u><s><del><ul><ol><li><code><pre><a><h1><h2><h3><blockquote><hr>');
+        $html = strip_tags($html, '<p><br><strong><b><em><i><u><s><del><ul><ol><li><code><pre><a><h1><h2><h3><blockquote><hr><img>');
+        $html = preg_replace_callback(
+            '/<img\b[^>]*>/i',
+            fn (array $tag) => preg_match('#\ssrc\s*=\s*([\'"]?)(/attachments/\d+)\1(?=[\s/>])#i', $tag[0], $src)
+                ? '<img src="'.$src[2].'" alt="">'
+                : '',
+            $html
+        ) ?? $html;
         $html = preg_replace('/\s(on\w+|style)\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i', '', $html) ?? $html;
 
         return preg_replace('/\s(href|src)\s*=\s*([\'"])\s*(javascript|data):[^\'"]*\2/i', '', $html) ?? $html;

@@ -20,6 +20,7 @@ class IssueWriter
         private IssueSequencer $sequencer,
         private ActivityLogger $activity,
         private LiveUpdates $live,
+        private AttachmentStore $attachments,
     ) {}
 
     /**
@@ -57,6 +58,7 @@ class IssueWriter
             }
 
             $issue->save();
+            $this->attachments->claim($actor, $issue, $issue->description);
 
             if (! empty($data['label_ids'])) {
                 $issue->labels()->sync($data['label_ids']);
@@ -89,6 +91,7 @@ class IssueWriter
             if (array_key_exists('description', $data) && ($data['description'] ?: null) !== $issue->description) {
                 $sentences[] = [$actor->name.' updated the description.', 'description'];
                 $issue->description = $data['description'] ?: null;
+                $this->attachments->claim($actor, $issue, $issue->description);
             }
 
             if (array_key_exists('status_id', $data) && (int) $data['status_id'] !== (int) $issue->status_id) {

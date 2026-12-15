@@ -149,6 +149,14 @@
     .md h2 { font-size: 1.15rem; }
     .md blockquote { margin: 0.6em 0; padding-left: 10px; border-left: 2px solid var(--color-line); color: var(--color-muted); }
     .md code { font-family: var(--font-mono); font-size: 12px; background: color-mix(in srgb, var(--color-ink) 8%, transparent); padding: 0 4px; border-radius: 4px; }
+    .md img { display: block; max-width: 100%; height: auto; margin: 0.6em 0; border-radius: 6px; border: 1px solid var(--color-line); }
+    .editor-image { position: relative; display: block; width: fit-content; max-width: 100%; }
+    .editor-image.ProseMirror-selectednode img { outline: 2px solid var(--color-accent); }
+    .editor-image-remove {
+        position: absolute; top: 16px; right: 8px; width: 24px; height: 24px; border: 0; border-radius: 99px;
+        background: rgb(0 0 0 / 0.65); color: white; font-size: 16px; line-height: 1; cursor: pointer;
+    }
+    .editor-image-remove:hover, .editor-image-remove:focus-visible { background: rgb(220 38 38 / 0.9); }
     .md pre { overflow: auto; padding: 10px; border-radius: 8px; background: color-mix(in srgb, var(--color-ink) 8%, transparent); }
     .md table { max-width: 100%; }
     .md img {
@@ -240,6 +248,7 @@
     .editor-btn[title="Bold"] { font-weight: 700; }
     .editor-btn[title="Italic"] { font-style: italic; }
     .editor-btn[title="Strike"] { text-decoration: line-through; }
+    .editor-uploading { margin-left: auto; font-size: 12px; color: var(--color-muted); }
     .editor-btn:hover, .editor-btn.on { background: var(--color-accent-soft); color: var(--color-ink); }
     .editor .ProseMirror { min-height: 72px; outline: none; }
     .editor .ProseMirror p.is-editor-empty:first-child::before {
@@ -251,7 +260,7 @@
         border: 1px solid var(--color-line);
         background: color-mix(in srgb, var(--color-ink) 3%, var(--color-panel));
     }
-    .create-editor .ProseMirror { min-height: 96px; }
+    .create-editor .ProseMirror { min-height: 96px; max-height: 45vh; overflow-y: auto; }
     .create-more { display: inline-flex; align-items: center; gap: 8px; color: var(--color-muted); cursor: pointer; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px 12px; }
     .chip {
@@ -376,6 +385,8 @@
         width: 28px; height: 28px; border-radius: 99px; flex: none; display: grid; place-items: center;
         background: #3b5bdb; color: white; font-size: 11px; font-weight: 600;
     }
+    .issue-back { display: inline-flex; align-items: center; gap: 4px; margin-left: -8px; }
+    .issue-back-sep { width: 1px; height: 14px; background: var(--color-line); }
     .mobile-back { display: none; }
     .tabbar { display: none; }
     .sheet-backdrop { position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / 0.5); display: flex; align-items: flex-end; }

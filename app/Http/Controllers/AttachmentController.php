@@ -25,6 +25,20 @@ class AttachmentController extends Controller
         return back();
     }
 
+    public function storeImage(Request $request, AttachmentStore $store)
+    {
+        $data = $request->validate([
+            'image' => ['required', 'file', 'max:'.(int) config('tracker.attachments.max_kb'), 'mimes:png,jpg,jpeg,webp,gif'],
+        ]);
+
+        $attachment = $store->storeImage($request->user(), $data['image']);
+
+        return response()->json([
+            'id' => $attachment->id,
+            'url' => route('attachments.show', $attachment, false),
+        ], 201);
+    }
+
     public function show(Request $request, Attachment $attachment, AttachmentStore $store)
     {
         $this->authorize('view', $attachment);

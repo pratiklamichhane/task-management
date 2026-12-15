@@ -15,6 +15,7 @@ class CommentWriter
     public function __construct(
         private ActivityLogger $activity,
         private LiveUpdates $live,
+        private AttachmentStore $attachments,
     ) {}
 
     public function create(
@@ -39,6 +40,7 @@ class CommentWriter
             }
 
             $comment->save();
+            $this->attachments->claim($actor, $issue, $body, $comment);
 
             if (! $silent) {
                 $this->activity->onIssue($actor, $issue, 'comment', $actor->name.' commented on '.$issue->identifier.'.', at: $at);
@@ -54,6 +56,7 @@ class CommentWriter
     {
         $comment->update(['body' => $body]);
         $issue = $comment->issue;
+        $this->attachments->claim($actor, $issue, $body, $comment);
         $this->activity->onIssue($actor, $issue, 'comment', $actor->name.' edited a comment on '.$issue->identifier.'.');
         $this->live->issue($actor, $issue, 'comment.updated');
 

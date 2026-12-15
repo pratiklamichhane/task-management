@@ -51,6 +51,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy');
 
     Route::post('/issues/{issue}/attachments', [AttachmentController::class, 'store'])->middleware('throttle:uploads')->name('attachments.store');
+    Route::post('/images', [AttachmentController::class, 'storeImage'])->middleware('throttle:uploads')->name('images.store');
     Route::get('/attachments/{attachment}', [AttachmentController::class, 'show'])->name('attachments.show');
     Route::delete('/attachments/{attachment}', [AttachmentController::class, 'destroy'])->name('attachments.destroy');
     Route::get('/avatars/{user}', [AttachmentController::class, 'avatar'])->name('avatars.show');

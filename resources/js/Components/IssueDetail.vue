@@ -125,7 +125,8 @@ function priorityColor(value) {
     <div class="issue-screen" @dragover.prevent @drop.prevent="upload($event.dataTransfer.files)">
         <div class="issue-main" @click="onMarkdownImage">
             <div class="mb-3 flex items-center gap-2 text-muted">
-                <button class="mobile-back btn" type="button" @click="back"><Icon name="back" /> Back</button>
+                <button class="btn-ghost btn issue-back" :class="{ 'mobile-back': embedded }" type="button" title="Back" @click="back"><Icon name="back" /> Back</button>
+                <span v-if="!embedded" class="issue-back-sep" />
                 <Link :href="`/projects/${issue.project.prefix}`" class="flex items-center gap-1 hover:text-ink">
                     <span class="dot" :style="{ '--c': issue.project.color }" />
                     {{ issue.project.name }}

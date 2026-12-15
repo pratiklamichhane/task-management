@@ -52,6 +52,46 @@ class AttachmentStore
     }
 
     /**
+     * Image pasted into an editor before its issue or comment is saved. claim() links it later.
+     * ponytail: unclaimed uploads (editor closed without saving) stay on disk; add a scheduled prune if storage matters.
+     */
+    public function storeImage(User $actor, UploadedFile $file): Attachment
+    {
+        $mime = $file->getMimeType() ?: 'application/octet-stream';
+        $this->assertAllowed($mime, $file->getClientOriginalExtension(), $file->getSize());
+
+        $directory = 'attachments/inline/'.$actor->id;
+        $path = $directory.'/'.$this->filename($file->getClientOriginalName());
+        $this->files()->putFileAs($directory, $file, basename($path));
+
+        return Attachment::query()->create([
+            'user_id' => $actor->id,
+            'disk' => $this->diskName(),
+            'path' => $path,
+            'original_name' => $this->displayName($file->getClientOriginalName()),
+            'mime' => $mime,
+            'size' => $file->getSize(),
+            'download_status' => 'stored',
+        ]);
+    }
+
+    /**
+     * Link the actor's unclaimed images referenced in $html to the issue (and comment).
+     */
+    public function claim(User $actor, Issue $issue, ?string $html, ?Comment $comment = null): void
+    {
+        if (! $html || ! preg_match_all('#/attachments/(\d+)#', $html, $matches)) {
+            return;
+        }
+
+        Attachment::query()
+            ->whereIn('id', array_map('intval', $matches[1]))
+            ->whereNull('issue_id')
+            ->where('user_id', $actor->id)
+            ->update(['issue_id' => $issue->id, 'comment_id' => $comment?->id]);
+    }
+
+    /**
      * @param  array{status: string, path?: string, mime?: string, size?: int, error?: string, source_url?: string}  $result
      */
     public function fromImport(Issue $issue, string $originalName, array $result, ?string $trelloId, ?User $actor, ?\DateTimeInterface $at = null): Attachment

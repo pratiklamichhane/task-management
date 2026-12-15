@@ -9,7 +9,11 @@ class AttachmentPolicy
 {
     public function view(User $user, Attachment $attachment): bool
     {
-        $attachment->loadMissing('issue');
+        $attachment->loadMissing('issue', 'user');
+
+        if (! $attachment->issue_id) {
+            return $attachment->user !== null && $attachment->user->workspace()?->id === $user->workspace()?->id;
+        }
 
         return $user->can('view', $attachment->issue);
     }
