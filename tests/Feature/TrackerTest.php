@@ -44,6 +44,24 @@ class TrackerTest extends TestCase
             ->assertRedirect('/');
     }
 
+    public function test_project_members_can_create_issues(): void
+    {
+        ['admin' => $admin, 'member' => $member, 'project' => $project, 'status' => $status, 'workspace' => $workspace] = $this->tracker();
+
+        $this->actingAs($member)->post('/issues', [
+            'project_id' => $project->id,
+            'title' => 'From a member',
+            'status_id' => $status->id,
+        ])->assertRedirect('/issues/BT-1');
+
+        $other = app(WorkspaceSetup::class)->createProject($workspace, ['name' => 'Private', 'prefix' => 'PR'], $admin);
+        $this->actingAs($member)->post('/issues', [
+            'project_id' => $other->id,
+            'title' => 'Not my project',
+            'status_id' => $status->id,
+        ])->assertForbidden();
+    }
+
     public function test_members_cannot_delete_issues_or_open_another_project(): void
     {
         ['admin' => $admin, 'member' => $member, 'project' => $project, 'status' => $status, 'workspace' => $workspace] = $this->tracker();

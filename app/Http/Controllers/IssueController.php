@@ -173,7 +173,7 @@ class IssueController extends Controller
         ]);
 
         $project = Project::query()->findOrFail($data['project_id']);
-        $this->authorize('create', $project);
+        $this->authorize('create', [Issue::class, $project]);
         $issue = $writer->create($request->user(), $data);
 
         return redirect()->route('issues.show', $issue);
@@ -211,7 +211,7 @@ class IssueController extends Controller
         }
 
         if (isset($data['project_id'])) {
-            $this->authorize('create', Project::query()->findOrFail($data['project_id']));
+            $this->authorize('create', [Issue::class, Project::query()->findOrFail($data['project_id'])]);
         }
 
         $writer->update($request->user(), $issue, $data);
