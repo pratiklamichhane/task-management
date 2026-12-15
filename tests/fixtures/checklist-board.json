@@ -1,0 +1,77 @@
+{
+  "id": "board-checklist",
+  "name": "Sample Board",
+  "desc": "Synthetic board for checklist and attachment tests.",
+  "url": "https://trello.com/b/sample",
+  "members": [
+    {
+      "id": "m1",
+      "username": "ada",
+      "fullName": "Ada",
+      "avatarUrl": "https://trello.example/avatar.png"
+    }
+  ],
+  "memberships": [
+    {"idMember": "m1", "memberType": "admin"}
+  ],
+  "lists": [
+    {"id": "l1", "name": "To Do", "pos": 100, "closed": false}
+  ],
+  "labels": [
+    {"id": "lb1", "name": "BUG", "color": "red"}
+  ],
+  "cards": [
+    {
+      "id": "c1",
+      "name": "Broken login",
+      "desc": "steps",
+      "idList": "l1",
+      "idMembers": ["m1"],
+      "idMemberCreator": "m1",
+      "idLabels": ["lb1"],
+      "idChecklists": ["cl1"],
+      "pos": 1,
+      "closed": false,
+      "url": "https://trello.com/c/c1",
+      "shortUrl": "https://trello.com/c/short",
+      "dateLastActivity": "2024-01-02T00:00:00.000Z",
+      "attachments": [
+        {
+          "id": "a1",
+          "name": "shot.png",
+          "url": "https://trello.com/1/cards/c1/attachments/a1/download/shot.png?token=secret-token",
+          "date": "2024-01-02T00:00:00.000Z",
+          "idMember": "m1"
+        }
+      ]
+    }
+  ],
+  "checklists": [
+    {
+      "id": "cl1",
+      "name": "QA",
+      "idCard": "c1",
+      "pos": 1,
+      "checkItems": [
+        {"id": "i1", "name": "Retest", "state": "incomplete", "pos": 1}
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "act1",
+      "type": "createCard",
+      "date": "2024-01-01T00:00:00.000Z",
+      "idMemberCreator": "m1",
+      "memberCreator": {"fullName": "Ada"},
+      "data": {"card": {"id": "c1"}}
+    },
+    {
+      "id": "act2",
+      "type": "commentCard",
+      "date": "2024-01-03T12:00:00.000Z",
+      "idMemberCreator": "m1",
+      "data": {"text": "hello", "card": {"id": "c1"}}
+    }
+  ]
+}
